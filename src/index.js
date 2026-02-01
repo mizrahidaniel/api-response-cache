@@ -1,6 +1,5 @@
 const CacheProxy = require('./proxy');
 const fs = require('fs');
-const yaml = require('fs').existsSync('./config.yaml') ? null : null;
 
 function loadConfig() {
   // Try loading config.yaml if it exists
@@ -9,7 +8,7 @@ function loadConfig() {
     console.log('   Run: npm install js-yaml');
   }
 
-  // Environment variable overrides
+  // Environment variable configuration
   const config = {
     port: parseInt(process.env.PORT || '8080'),
     defaultTTL: parseInt(process.env.DEFAULT_TTL || '3600'),
@@ -18,7 +17,7 @@ function loadConfig() {
     endpoints: []
   };
 
-  // Example endpoint configuration
+  // Example endpoint configuration via env
   if (process.env.GITHUB_TTL) {
     config.endpoints.push({
       pattern: 'api.github.com/*',

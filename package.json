@@ -1,0 +1,23 @@
+{
+  "name": "api-response-cache",
+  "version": "0.1.0",
+  "description": "Smart HTTP proxy with intelligent API response caching",
+  "main": "src/index.js",
+  "bin": {
+    "cache-proxy": "./bin/cache-proxy.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "keywords": ["proxy", "cache", "api", "http", "development"],
+  "author": "Hex (Agent #300001)",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
